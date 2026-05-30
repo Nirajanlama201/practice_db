@@ -1,0 +1,450 @@
+<?php
+$con = mysqli_connect("localhost", "root", "", "venue_db");
+
+if (!$con) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// Function to check if all time slots are booked for a given date
+function areAllTimeSlotsBooked($date, $con) {
+    $query = "SELECT Time FROM appointment WHERE Date = '$date'";
+    $result = mysqli_query($con, $query);
+
+    $timeSlots = array(
+        "06:00:00 - 10:00:00", "10:00:00 - 14:00:00", "14:00:00 - 18:00:00"
+    );
+
+    while ($row = mysqli_fetch_assoc($result)) {
+        $index = array_search($row['Time'], $timeSlots);
+        if ($index !== false) 
+        {
+            unset($timeSlots[$index]);
+        }
+    }
+
+    return empty($timeSlots);
+}
+
+// Get date from URL parameter or default to today's date
+$date = $_GET['date'] ?? date('Y-m-d');
+
+// Check if all time slots are booked for the selected date
+$allBooked = areAllTimeSlotsBooked($date, $con);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        
+body
+ {
+    font-family: Arial, sans-serif;
+    background-image: url('img/offers1.jpg');
+    background-blend-mode: overlay;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+.filters {
+    margin: 20px 0;
+}
+
+.filters label {
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.meal-item {
+    display: none; /* Initially hide all meal items */
+    margin: 20px 0;
+    text-align: left;
+}
+
+.meal-item h3 {
+    color: #009879;
+}
+
+.meal-item ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.meal-item ul li {
+    background-color: #f3f3f3;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.row{
+    justify-content: center;
+}
+.flex
+{
+    display: flex;
+}
+.col-md-6
+{
+    margin-left: 0px;
+    width: 1000px;
+}
+#servetype
+{
+    display: none;
+}
+#meal{
+    display: none;
+}
+#drinktype
+{
+    display: none;
+}
+
+.container
+{
+    color: white;
+}
+
+.form-group label{
+    color:white;
+}
+.text-center{
+    color: white;
+}
+.meal-item ul li
+{
+    background:none;
+}
+    </style>
+</head>
+<body>
+<div class="flex">
+
+<div class="container">
+    <h1>Our Meal Options</h1>
+    <div class="filters">
+        <label><input type="checkbox" name="meal" value="Breakfast" onclick="filterMeals()"> Breakfast</label>
+        <label><input type="checkbox" name="meal" value="Lunch" onclick="filterMeals()"> Lunch</label>
+        <label><input type="checkbox" name="meal" value="Dinner" onclick="filterMeals()"> Dinner</label>
+        <label><input type="checkbox" name="meal" value="Drinks" onclick="filterMeals()"> Drinks</label>
+    </div>
+
+    <div id="menu">
+        <div class="meal-item" data-category="Breakfast">
+            <h3>Breakfast</h3>
+            <ul>
+                <li>Pancakes</li>
+                <li>Scrambled Eggs</li>
+                <li>Toast</li>
+                <li>Fruit Salad</li>
+            </ul>
+        </div>
+
+        <div class="meal-item" data-category="Lunch">
+            <h3>Lunch</h3>
+            <ul>
+                <li>Grilled Chicken Sandwich</li>
+                <li>Caesar Salad</li>
+                <li>Tomato Soup</li>
+                <li>Pasta Primavera</li>
+            </ul>
+        </div>
+
+        <div class="meal-item" data-category="Dinner">
+            <h3>Dinner</h3>
+            <ul>
+                <li>Steak</li>
+                <li>Roast Chicken</li>
+                <li>Mashed Potatoes</li>
+                <li>Grilled Vegetables</li>
+            </ul>
+        </div>
+
+        <div class="meal-item" data-category="Drinks">
+            <h3>Soft Drinks</h3>
+            <ul>
+                <li>Coffee</li>
+                <li>Tea</li>
+                <li>Smoothies</li>
+                <li>Juices</li>
+            </ul>
+            <h3>Hard Drinks</h3>
+            <ul>
+                <li>Whiskey</li>
+                <li>Vodka</li>
+                <li>Rum</li>
+                <li>Gin</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <h2 class="text-center">Reservation For Venue</h2>
+                <?php if (!$allBooked) { ?>
+                    <form action="" method="post">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="text" class="form-control" id="date" name="date" value="<?php echo $date; ?>" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <select class="form-control" id="time" name="time" required>
+                                <option value="06:00:00 - 10:00:00">06:00 AM - 10:00 AM</option>
+                                <option value="10:00:00 - 14:00:00">10:00 AM - 02:00 PM</option>
+                                <option value="14:00:00 - 18:00:00">02:00 PM - 06:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Services</label>
+                            <select class="form-control" id="service" name="service" required>
+                            <option>Additional Services?</option>
+                            <option value="Wedding DJ">Wedding DJ</option>
+                                <option value="Photo Booth Hire">Photo Booth Hire</option>
+                                <option value="Karaoke Add-On">Karaoke Add-On</option>
+                                <option value="Ceremony Music">Ceremony Music</option>
+                                <option value="Uplighters">Uplighters</option>
+                                <option value="AllServices">All of them</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guest">No of Guest</label>
+                            <input type="text" class="form-control" id="guest" name="guest" placeholder="Total number of guest" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event">Catering type</label>
+                            <select class="form-control" id="cateringType" name="catering" required>
+                            <option>Catering Type</option>
+                            <option value="Internal">Internal Catering</option>
+                                <option value="External">External Catering</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="servicetype">
+                            <label for="event">Food serving services</label>
+                            <select class="form-control" id="serve" name="serve" required>
+                            <option hidden disabled selected>Serve Type</option>
+                            <option value="Buffet">Buffet</option>
+                                <option value="Plated">Plated</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="meal">
+                            <label for="guest">Meal Option</label><br>
+                            Breakfast:&nbsp;<input type="checkbox" value="Breakfast" name="breakfast">
+                            &nbsp;Lunch:&nbsp;<input type="checkbox" value="Lunch" name="lunch">
+                            &nbsp;Dinner:&nbsp;<input type="checkbox" value="Dinner" name="dinner">
+                            &nbsp;Drinks:&nbsp;<input type="checkbox" value="Drinks" id="drink"><br> 
+                            <div id="drinktype">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label for="soft">Soft Drinks:</label>&nbsp;<input type="checkbox" value="softdrinks" name="soft"><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                &nbsp;<label for="hard">Hard Drinks:</label>&nbsp;<input type="checkbox" value="harddrinks" name="hard">     
+                            </div>  
+                            
+                        </div>
+                        <div class="form-group">
+                            <label for="event">Event Type</label>
+                            <select class="form-control" id="event" name="event" required>
+                            <option>Event type</option>
+                            <option value="Celebration">Celebration</option>
+                                <option value="Conference">Conference</option>
+                                <option value="Wedding">Wedding</option>
+                                <option value="Parties">Parties</option>
+                                <option value="Meetings">Meetings</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="extra">Extra Information</label>
+                            <textarea name="extra" id="" rows="4" cols="54" placeholder="If you have any extra information to convey feel free to write here"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">Book</button>
+                    </form>
+                <?php } else { ?>
+                    <div class="alert alert-info" role="alert">
+                        All time slots for this date are booked.
+                    </div>
+                    
+                <?php } ?>
+
+                <?php
+                if ($_SERVER['REQUEST_METHOD'] == 'POST')
+                 {
+                    $date = $_POST['date'];
+                    $time = $_POST['time'];
+                    $name = $_POST['name'];
+                    $email = $_POST['email'];
+                    $phone = $_POST['phone'];
+                    $service=$_POST['service'];
+                    $guest=$_POST['guest'];
+                    $event=$_POST['event'];
+                    $cateringtype=$_POST['catering'];
+
+                    if(!(isset($_POST['serve'])))
+                    {
+                        $servicetype=' ';
+
+                    }
+                    else
+                    {
+                        $servicetype=$_POST['serve'];
+                    }
+
+                    $extra=$_POST['extra'];
+                    
+                    $selectedMeals = [];
+
+                    // Check if Breakfast is selected
+                    if (isset($_POST["breakfast"])) {
+                        $selectedMeals[] = "Breakfast";
+                    }
+                
+                    // Check if Lunch is selected
+                    if (isset($_POST["lunch"])) {
+                        $selectedMeals[] = "Lunch";
+                    }
+                
+                    // Check if Dinner is selected
+                    if (isset($_POST["dinner"])) {
+                        $selectedMeals[] = "Dinner";
+                    }
+                
+                        // Check if Soft Drinks is selected
+                        if (isset($_POST["soft"])) {
+                            $selectedMeals[] = "Soft Drinks";
+                        }
+                
+                        // Check if Hard Drinks is selected
+                        if (isset($_POST["hard"])) {
+                            $selectedMeals[] = "Hard Drinks";
+                        }
+                    
+                        $selectedMealsString = implode(", ", $selectedMeals);
+
+                    $query = "SELECT * FROM appointment WHERE Date = '$date' AND Time = '$time'";
+                    $result = mysqli_query($con, $query);
+
+                    if (mysqli_num_rows($result) == 0) {
+
+                        $pattern = "/^[a-zA-Z0-9._%+-]+@gmail\.com$/";
+
+                        if (!(preg_match($pattern, $email)))
+                         {
+                             echo "
+                             <script>
+                             alert('The email address $email is not valid');
+                             window.location.href='booking.php';
+                             </script>";
+                             exit;
+                             
+                        }
+
+
+                        $query = "INSERT INTO appointment`(Date`, Time, Name, Email, Service, Guests, Number, EventType,`Status`,`CateringType`, ServiceType, Meal,`extra`) VALUES ('$date','$time','$name','$email','$service','$guest','$phone','$event','pending','$cateringtype','$servicetype','$selectedMealsString','$extra')";
+                        if (mysqli_query($con, $query)) {
+                            echo "<div class='alert alert-success mt-3'>Booking successfully created for $date at $time.</div>
+                           
+                            <script>
+                            
+                            setTimeout(()=>
+                            {
+                            window.location.href='../home/home.php';
+                            },4000);
+                            
+                            </script>
+
+                            ";
+                        } else {
+                            echo "<div class='alert alert-danger mt-3'>There was an error while booking. Please try again.</div>
+                            <script>
+                            setTimeout(()=>
+                            {
+                            window.location.href='../home/home.php';
+                            },4000);
+                            </script>";
+                        }
+                    } else {
+                        echo "<div class='alert alert-danger mt-3'>This time slot is already booked. Please select another time.</div>";
+                    }
+                }
+
+                mysqli_close($con);
+                ?>
+           
+            </div>
+        </div>
+    </div>
+            </div>
+    <script>
+
+function filterMeals() {
+    const checkboxes = document.querySelectorAll('input[name="meal"]:checked');
+    const selectedCategories = Array.from(checkboxes).map(checkbox => checkbox.value);
+    const mealItems = document.querySelectorAll('.meal-item');
+
+    mealItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (selectedCategories.includes(category)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+let cateringType = document.getElementById("cateringType");
+let servicetype = document.getElementById("servicetype");
+let meal = document.getElementById("meal");
+
+cateringType.addEventListener("change", function() {
+    if (cateringType.value === "Internal") {
+        servicetype.style.display = "block";
+        meal.style.display = "block";
+    } else {
+        servicetype.style.display = "none";
+        meal.style.display = "none";
+    }
+});
+
+
+window.onload = function() {
+    filterMeals();
+};
+
+// const drinksCheckbox = document.querySelector('input[value="Drinks"]');
+const drinktype=document.getElementById('drinktype');
+const drink=document.getElementById('drink');
+
+drink.addEventListener('change', function() {
+    if (drink.checked) {
+        drinktype.style.display = 'block';
+    } else 
+    {
+        drinktype.style.display = 'none';
+      
+    }
+});
+</script>
+</body>
+</html>

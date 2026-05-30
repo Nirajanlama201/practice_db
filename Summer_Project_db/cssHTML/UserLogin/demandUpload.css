@@ -1,0 +1,36 @@
+
+
+form {
+    width: 650px;
+    margin: 90px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+input[type="text"], input[type="number"], input[type="submit"] {
+    
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+input[type="submit"]:hover {
+    background-color: #638865;
+}
+
+.upload{
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    font-size: 25px;
+    background-color: #638865;
+    color: white;
+}

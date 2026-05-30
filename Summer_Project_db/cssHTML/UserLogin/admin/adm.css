@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+.sidebar {
+    width: 20%;
+    height: 100vh;
+    background: linear-gradient(to right, #0a0d0a, #03526d);
+    float: left;
+    position: fixed;
+}
+
+.sidebar-title {
+    height: 60px;
+    font-size: 20px;
+}
+
+.sidebar-brand {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.sidebar-brand img {
+    border-radius: 50%;
+    width: 50px;
+}
+
+.sidebar-brand span {
+    color: white;
+    margin-right: 10px;
+}
+
+.sidebar-list .sidebar-list-item {
+    border-bottom: 1px solid white;
+    padding: 20px 20px;
+    display: block;
+    width: 100%;
+}
+
+.sidebar-list a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+}
+
+.header {
+    background: linear-gradient(to left, #0a0d0a, #03526d);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: calc(100% - 20%);
+    /* Adjust width to accommodate the fixed sidebar */
+    z-index: 1000;
+    /* Ensure header stays on top of other content */
+    top: 0;
+    right: 0;
+}
+
+.header .header-right a{
+    cursor: pointer;
+}
+
+main {
+    /* border: 2px solid black; */
+    width: 79%;
+    float: left;
+    padding: 20px;
+    height: 500px;
+    position: absolute;
+    right: 0px;
+    top: 50px;
+    overflow: auto;
+}
+
+main .main-content fieldset table {
+    width: 100%;
+
+}
+
+main .main-content fieldset table th {
+    background-color: #03526d;
+    color: white;
+    padding: 10px;
+}
+
+main .main-content fieldset table td {
+    padding: 10px;
+}
+.main-content p{
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+main .main-content fieldset table td a{
+    text-decoration: none;
+}

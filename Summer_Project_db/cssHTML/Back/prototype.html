@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 1000px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 258px;
+            padding: 10px;
+            margin: 20px 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .address input[type="text"] {
+            width: 409px;
+        }
+
+        .textA {
+            text-align: center;
+            margin-top: 10px;
+
+        }
+
+        .textA textarea {
+            /* padding: 10px; */
+            padding: 0px;
+            margin: 0px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 94%;
+            height: 100px;
+        }
+
+        .file-up{
+            display: flex;
+            justify-content: space-around;
+         }
+         
+        input[type="file"] {
+            display: none;
+        }
+        .custom-file-upload {
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            cursor: pointer;
+            color: #4CAF50;
+            position: relative;
+
+        }
+
+        .file-as{
+            display: flex;
+            flex-direction: column;
+            line-height: 2;
+            width: 250px;
+            margin: 20px 0px;
+        }
+        .file-as label{
+            text-align: center;
+         }
+         
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .job-vacancy{
+            display: flex;
+            justify-content: space-around;
+            text-transform: uppercase;
+            font-size: 19px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Job Application Form</h2>
+
+        <div class="job-vacancy">
+            <div class="job-title">
+                <span id="" style="color: red;">Jobtitle:</span>
+                <span id="" style="color: red; font-weight: 400;">adfadf</span>
+            </div>
+            <div class="job-title">
+                <span id="">Company Name:</span>
+                <span id="">adfadf</span>
+            </div>
+            <div class="job-title">
+                <span id="">Country:</span>
+                <span id="">adfadf</span>
+            </div>
+        </div>
+        <form action="#" method="post">
+            <div class="details">
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
+                <input type="email" id="email" name="email" placeholder="Email Address" required>
+                <input type="text" id="phone" name="phone" placeholder="Contact Number" required>
+            </div>
+            <div class="address">
+                <input type="text" id="address1" name="address1" placeholder="Permanent Address" required>
+                <input type="text" id="address2" name="address2" placeholder="Current Address">
+            </div>
+            <div class="textA">
+                <textarea id="message" name="message" placeholder="Enter Message" required></textarea>
+            </div>
+            <div class="file-up">
+                <div class="file-as">
+                    <p>Upload your CV:</p>
+                    <label class="custom-file-upload">
+                        <input type="file" id="resume1" name="resume1" accept=".pdf,.doc,.docx" required>Select your file  / Upload
+                    </label>
+                </div>
+                <div class="file-as">
+                    <p>Upload your Latest Photo:</p>
+                    <label class="custom-file-upload">
+                        <input type="file" id="resume2" name="resume2" accept=".pdf,.doc,.docx">Select your file   / Upload
+                    </label>
+                    </label>
+                </div>
+                <div class="file-as">
+                    <p>Upload your Scanned Passport:</p>
+                    <label class="custom-file-upload">
+                        <input type="file" id="resume3" name="resume3" accept=".pdf,.doc,.docx">Select your file   /  Upload
+                    </label>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="submit">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

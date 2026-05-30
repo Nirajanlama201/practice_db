@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/fontawesome.min.css" integrity="sha384-BY+fdrpOd3gfeRvTSMT+VUZmA728cfF9Z2G42xpaRkUGu2i3DyzpTURDo5A6CaLK" crossorigin="anonymous">
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-image: url("image/20231211071503_IMG_8660.JPG");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 5000px;
+            /* background-color: rgba(red, green, blue, alpha); */
+        }
+        .navbar
+        {
+            background-color: #445878; ;
+            height: 50px;
+            box-sizing: border-box;
+            border: 2px solid white;
+            border-radius: 10px;
+        }
+        .navbar ul li{
+            float: left;
+            list-style: none;
+
+        }
+        .navbar ul li a{
+            color: white;
+            padding: 10px 15px;
+            font:50px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar ul li a:hover{
+            background-color: #5b78a6;
+            border-radius: 10px;
+        }
+
+        .search{
+            float: right;
+        }
+        .navbar input{
+            margin-right: 10px;
+            height: 20px;
+            border: none;
+            border-radius: 10px;
+            background-color: #c7d5ec;
+
+        }
+        .navbar input:hover{
+            box-sizing: border-box;
+            padding: 10px;
+            margin-right: 100px;
+        } 
+        div{
+            height: 100px;
+            width: 100px;
+            border: 2px solid black;
+            display: inline-block;
+        }
+        .bix3{
+            position: sticky;
+            top: 3px;
+        }
+        
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="#"><i class="fa fa-home"></i>Home</a></li>
+            <li><a href="#"><i class="fa fa-hacker-news"></i>About</a></li>
+            <li><a href="#">Service</a></li>
+            <li><a href="#">Contact</a></li>
+            <!-- <div class="search">
+                <input type="text" name="search" id="search" placeholder="search this website">
+            </div> -->
+        </ul>
+    </nav>
+    <div class="box1"></div>
+    <div class="box2"></div>
+    <div class="box3"></div>
+    <div class="box4"></div>
+    <script>
+        // function addThreeNumbers(a,b,c){
+        //     return a+b+c;
+        // }
+        // let a=prompt("Enter your number");
+        // let b=prompt("Enter second number");
+        // let c=prompt("Enter third number");
+        // let sum=addThreeNumbers(a,b,c);
+        // alert(sum);  
+        // let e="harry";
+        // {
+        //     let e='this'
+        //     console.log(e);
+        // }
+        //  console.log(e);
+
+        //  const nire={
+        //     one: "harry",
+        //     two : 28,
+        //     Three: 67
+        //  }
+        //  nire["roll"]=20
+        //  let a=nire["roll"] 
+         
+        //  console.log(nire);
+
+        let a=prompt("what is your age ?")
+        a=Number.parseInt(a);
+        // if(a>18){
+        //     alert("you can drive a car");
+        // }
+        // else{
+        //     alert("you cannot drive ");11
+        // }
+
+        console.log("your are",(a<20?"hero":"zero"))
+    </script>
+    </body>
+</html>

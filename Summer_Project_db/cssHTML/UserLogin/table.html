@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .profile {
+            border: 2px solid black;
+            width: 100vw;
+            height: 450px;
+            display: flex;
+            /* justify-content: center; */
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+
+        }
+
+        .profile .subCover {
+            border: 2px solid black;
+            width: 80%;
+            height: 350px;
+            background: linear-gradient(to top, rgb(92, 91, 91), #9a9a9b, #ffffff);
+        }
+
+        .details {
+            position: absolute;
+            top: 300px;
+            left: 200px;
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile img {
+            border: 1px solid blue;
+            background-color: red;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .profile span {
+            font-size: 30px;
+        }
+
+        .file {
+            position: absolute;
+            top: 370px;
+            right: 100px;
+        }
+
+        .file span {
+            border: 1px solid black;
+
+        }
+        .main-intro{
+            background-color: rgba(142, 142, 145, 0.3);
+
+        }
+        .intro {
+            border: 1px solid red;
+            width: 400px;
+            display: block;
+            margin: auto;
+            background-color: white;
+        }
+        
+
+        .intro h1 {
+            margin: 20px auto;
+        }
+
+        .intro ul {}
+
+        .div {
+            border: 1px solid red;
+            margin: 10px;
+            background-color: white;
+        }
+
+        .intro ul li {
+            list-style-type: none;
+            font-size: 22px;
+            padding: 15px;
+        }
+
+        .intro ul li i {
+            width: 50px;
+        }
+
+        #next a {
+            border: 1px solid pink;
+            padding: 10px;
+            position: absolute;
+            width: 300px;
+            border-radius: 10px;
+            background-color: rgba(128, 128, 128, 0.2);
+            color: black;
+            text-decoration: none;
+            text-align: center;
+            font-size: 22px;
+
+        }
+
+        #next {
+            height: 50px;
+            display: flex;
+            justify-content: center;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="profile">
+        <div class="subCover">
+        </div>
+        <div class="details">
+            <img src="" alt=""><span>NAME of candidates</span>
+        </div>
+        <div class="file">
+            <span>hello</span>
+            <span>hello</span>
+        </div>
+    </div>
+    <div class="main-intro">
+        <div class="intro">
+            <h1>intro</h1>
+            <ul>
+                <div class="div">
+                    <li><i class="fa fa-envelope" aria-hidden="true"></i>Email</li>
+                </div>
+                <div class="div">
+                    <li><i class="fa fa-mobile" aria-hidden="true"></i>number</li>
+                </div>
+                <div class="div">
+                    <li><i class="fa fa-map-marker" aria-hidden="true"></i>Lives in </li>
+                </div>
+                <div class="div">
+                    <li><i class="fa fa-map-marker" aria-hidden="true"></i>From</li>
+                </div>
+                <div class="div" id="next">
+                    <a href="">next</a>
+                </div>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

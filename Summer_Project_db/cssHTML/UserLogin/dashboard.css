@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    font-family: Arial, sans-serif;
+}
+
+.container-fluid {
+    margin: 150px 20px ;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.col_xl {
+    
+    width: 270px;
+    height: 100px;
+    border-radius: 5px;
+    padding: 10px;
+    background: white;
+    margin: 0px 10px;
+    /* float: left; */
+}
+.Cone{
+    border-left: 5px solid #4e73df;
+    margin: 20px;
+    
+}
+.Ctwo{
+    border-left: 5px solid #1cc88a;
+    
+}
+.Cthree{
+    border-left: 5px solid #36b9cc;
+    margin: 30px;
+}
+.Cfour{
+    border-left: 5px solid #f6c23e;
+}
+.Cfive{
+    /* margin: 20px; */
+}
+
+.tone{
+    color: #4e73df;
+}
+.ttwo{
+    color: #1cc88a;
+}
+.tthree{
+    color: #36b9cc;
+}
+.tfour{
+    color: #f6c23e;
+}
+
+.col_xl a {
+    text-decoration: none;
+
+}
+
+.text-xs {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card-body {
+    display: flex;
+    height: 80px;
+}
+
+.boxOne {
+    width: 200px;
+}
+
+.boxTwo {
+    width: 30px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(177, 175, 175);
+    color: #4e73df;
+}
+.text-xs {
+    margin-top: 10px;
+    padding: 5px;
+    height: 35px;
+}
+.col-auto {
+    padding: 0px 5px;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(95, 94, 94);
+}
+/* Notice Board */
+.container-fluid .noticeboard{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    margin-top: 100px;
+    overflow: auto;
+ } 
+.notice-board {
+    background-color: #f6f5ee;
+    width: 60%;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.notice-board h1 {
+    text-align: center;
+    color: #333;
+}
+
+.notice {
+    background-color: #fff;
+    /* width: 200px; */
+    margin: 15px 0;
+    padding: 15px;
+    border-left: 6px solid #1cc88a;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notice h2 {
+    margin: 0 0 10px 0;
+    color: #1cc88a;
+}
+
+.notice p {
+    margin: 0;
+    color: #555;
+}

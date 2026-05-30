@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="summerproject.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mainContainer">
+        <nav class="navigation">
+            <div class="logo">
+                <label for="" class="Design">DesignX</label>
+            </div>
+            <div class="mainNav">
+                <input type="checkbox" id="check">
+                <label for="check" class="checkbtn"><i class="fa-solid fa-bars"></i></label>
+                <ul>
+                    <li><a href=""><i class="fa-solid fa-house"></i>Home</a></li>
+                    <li><a href="##"><i class="fa-regular fa-address-card"></i>About</a></li>
+                    <li><a href="##"><i class="fa-brands fa-servicestack"></i>service</a></li>
+                    <li><a href="AboutUS.html"><i class="fa-regular fa-address-book"></i>contact</a></li>
+                    <li><a href="##"><i class="fa-regular fa-comment"></i>feedback</a></li>
+               </ul>
+            </div>
+        </nav>
+        <div class="form-cont">
+            <h1>registration form</h1>
+            <div class="main-form">
+                <form action="" class="form" id="form" onsubmit="return validateName()">
+                    <div class="input-box">
+                        <label>full name</label><br>
+                        <input type="text" name="username" class="name" placeholder="Enter your name" id="username" autocomplete="off">
+                        <i class="fa-solid fa-check"></i>
+                        <i class="fa-solid fa-exclamation"></i>
+                        <span id="Message">Error Msg</span>
+                    </div>
+                    <div class="input-box">
+                        <label>email address</label><br>
+                        <input type="text" name="email" class="email" id="email" placeholder="Something@gmail.com">
+                        <i class="fa-solid fa-check"></i>
+                        <i class="fa-solid fa-exclamation"></i>
+                        <small>Error Msg</small>
+                    </div>
+                    <div class="column">
+                        <div class="input-box">
+                            <label>phone number</label><br>
+                            <input type="text" name="number" class="number" id="phone" placeholder="980425876">
+                            <i class="fa-solid fa-check"></i>
+                            <i class="fa-solid fa-exclamation"></i>
+                            <small>Error Msg</small>
+                        </div>
+                        <div class="input-box">
+                            <label>Birth date</label><br>
+                            <input type="text" name="date" class="date" id="age"  placeholder="12/12/2020">
+                            <i class="fa-solid fa-check"></i>
+                            <i class="fa-solid fa-exclamation"></i>
+                            <span class="Message">Error Msg</span>
+                        </div>
+                    </div>
+                    <div class="gender-box">
+                        <h3>gender</h3>
+                        <div class="gender-option">
+                            <div class="gender">
+                                <input type="radio" class="radio" id="gender" name="radio" value="Male">&nbsp;&nbsp;&nbsp;<span>Male</span>&nbsp;&nbsp;
+                            </div>
+                            <div class="gender">
+                                <input type="radio" class="radio" id="gender" name="radio" value="Female">&nbsp;&nbsp;&nbsp;<span>Female</span>&nbsp;&nbsp;
+                            </div>
+                            <div class="gender">
+                                <input type="radio" class="radio" id="gender" name="radio" value="Prefer">&nbsp;&nbsp;&nbsp;<span>Prefer not to say</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="address">
+                        <div class="address-line">
+                            <input type="text" name="" id="street" placeholder="Enter street adddress">
+                            <input type="text" name="" id="street-two" placeholder="Enter street adddress line 2">
+                        </div>
+                        <div class="country">
+                            <div class="select-country">
+                                <select name="country" id="country">
+                                    <option value="">Select country</option>
+                                    <option value="">nepal</option>
+                                    <option value="">India</option>
+                                    <option value="">bangladesh</option>
+                                </select>
+                                <input type="text" name="city" placeholder="enter your city">
+                            </div>
+                            <div class="select-country">
+                                <input type="text" name="city" placeholder="enter your region">
+                                <input type="text" name="city" placeholder="postal code">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="submit">
+                        <input type="submit" value="submit">
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="summerProject.js"></script>
+    <footer>
+        <div class="aboutMe foot">
+            <h2>ABOUT ME</h2>
+            <p>Do you want to be even more successful? Learn to love learning and growth. The more effort you put into
+                improving your skills,</p>
+
+            <p>Copyright ©2024 All rights reserved | This template is made with by <span>Colorlib</span></p>
+        </div>
+        <div class="Newsletter foot">
+            <h2> NEWSLETTER</h2>
+            <div class="para">
+                <p>Stay updated with our latest trends</p>
+                <input type="text" placeholder="Email Address"><a href=""><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="follow ">
+            <h2>FOLLOW ME</h2>
+            <p>Let us be social</p>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+        </div>
+
+    </footer>
+</body>
+</html>

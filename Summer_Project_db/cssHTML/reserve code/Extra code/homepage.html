@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best online food deliveryh Service</title>
+    <link rel="stylesheet" href="homepage.css">
+</head>
+
+<body>
+    <nav class="navigation">
+        <div class="logo">
+            <img src="image/cropped-logo.jpg" alt="">
+        </div>
+        <div class="mainNav">
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn"><i class="fa-solid fa-bars"></i></label>
+            <ul>
+                <li><a href="homepage.html"><i class="fa-solid fa-house"></i>Home</a></li>
+                <li><a href="##"><i class="fa-regular fa-address-card"></i>About</a></li>
+                <li><a href="##"><i class="fa-brands fa-servicestack"></i>service</a></li>
+                <li><a href="AboutUS.html"><i class="fa-regular fa-address-book"></i>contact</a></li>
+                <!-- <li><a href="##"><i class="fa-regular fa-comment"></i>feedback</a></li> -->
+                <div class="dropdown">
+                    <button class="dropbtn">Services <i class="fa fa-caret-down"></i></button>
+                    <div class="dropdown-content">
+                      <a href="#">Service 1</a>
+                      <a href="#">Service 2</a>
+                      <a href="#">Service 3</a>
+                    </div>
+                  </div> 
+                
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <video autoplay loop muted plays-inline class="video-play">
+            <source src="image/mustang.mp4" type="video/mp4">
+        </video>
+        <div class="content">
+            <h2>california</h2>
+            <a href="">explore</a>
+        </div>
+    </div>
+    <section class="services-container">
+        <h1 class="h-primary center">Our Services</h1>
+        <div id="Services">
+            <div class="box">
+                <img src="image_food/spoonSpoon.webp" alt="">
+                <h2 class="h-secondary center">Food Ordering</h2>
+                <p class="center">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem dolores
+                    ducimus aperiam incidunt maxime officiis aliquam, alias voluptates aspernatur id.</p>
+            </div>
+            <div class="box">
+                <img src="image_food/pic3.jpg" alt="">
+                <h2 class="h-secondary center">Bulk Ordering</h2>
+                <p class="center">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem dolores
+                    ducimus aperiam incidunt maxime officiis aliquam, alias voluptates aspernatur id.</p>
+            </div>
+            <div class="box">
+                <img src="image_food/teaLogo.jpg" alt="">
+                <h2 class="h-secondary center">Food Ordering</h2>
+                <p class="center">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem dolores
+                    ducimus aperiam incidunt maxime officiis aliquam, alias voluptates aspernatur id.</p>
+            </div>
+        </div>
+    </section>
+    <section id="client-section">
+        <h1 class="h-primary center">Our clients</h1>
+        <div id="clients">
+            <div class="client-item">
+                <img src="image_food/teaLogo.jpg" alt="Our clientts">
+            </div>
+            <div class="client-item">
+                <img src="image_food//facebok[.webp" alt="Our clientts">
+            </div>
+            <div class="client-item">
+                <img src="image_food/twitter.webp" alt="Our clientts">
+            </div>
+            <div class="client-item">
+                <img src="image_food/apple.webp" alt="Our clientts">
+            </div>
+            <div class="client-item">
+                <img src="image_food/pic1.jpg" alt="Our clientts">
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <h1 class="h-primary center">Contact Us</h1>
+        <div id="contact-box">
+            <form action="">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" name="name" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="Email">Email:</label>
+                    <input type="email" name="name" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="Phone" name="name" id="Phone" placeholder="Enter your Phone Number">
+                </div>
+                <div class="form-group">
+                    <label for="message">message:</label>
+                    <textarea name="message" id="message" cols="30" rows="10"></textarea>
+                </div>
+            </form>
+
+        </div>
+    </section>
+    <footer>
+        <div class="aboutMe foot">
+            <h2>ABOUT ME</h2>
+            <p>Do you want to be even more successful? Learn to love learning and growth. The more effort you put into
+                improving your skills,</p>
+
+            <p>Copyright ©2024 All rights reserved | This template is made with by <span>Colorlib</span></p>
+        </div>
+        <div class="Newsletter foot">
+            <h2> NEWSLETTER</h2>
+            <div class="para">
+                <p>Stay updated with our latest trends</p>
+                <input type="text" placeholder="Email Address"><a href=""><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="follow ">
+            <h2>FOLLOW ME</h2>
+            <p>Let us be social</p>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+        </div>
+
+    </footer>
+    <script>
+        function toggleSearchButton() {
+            var searchButton = document.getElementById("searchIcon");
+            var searchInput = document.getElementById("searchInput");
+
+            // Toggle the visibility of the search button
+            if (searchButton.style.display === "none") {
+                searchButton.style.display = "inline-block";
+            } else {
+                searchButton.style.display = "none";
+            }
+
+            // Focus on the search input field
+            searchInput.focus();
+        }
+        document.getElementsByClassName("list")[3].style.color = "red"
+
+        console.log(document.body.firstChild)
+        a = document.body.firstChild
+    </script>
+</body>
+
+</html>

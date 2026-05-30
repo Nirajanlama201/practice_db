@@ -1,0 +1,105 @@
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    font-family: "Roboto", Sans-serif;
+}
+
+
+.jobdescription {
+    width: 950px;
+    height: 650px;
+    padding: 20px;
+    font-size: 15px;
+    position: relative;
+    transition: all 0.7s;
+    display: block;
+    margin: 50px auto;
+    background-color: rgb(218, 241, 241);
+    border-radius: 10px;
+}
+.reqDocs{
+    display: flex;
+    justify-content: space-around;
+    margin: auto auto 20px  50px;
+    background: linear-gradient( to right, rgba(124, 124, 224,0.5),green);
+    width: 800px;
+    height: 250px;
+    border-radius: 10px;
+}
+
+.jobdescription .reqDocs .illus{
+    padding: 5px;
+    width: 500px;
+    
+    line-height: 1.5;
+}
+
+.jobdescription .reqDocs .illus h1{
+    color: white;
+    width: 300px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.jobdescription .reqDocs .illus p {
+    padding: 5px;
+    margin: 0px;
+    font-size: 20px;
+}
+.jobdescription .reqDocs .illus p span{
+    color: #fbfdfc;
+    font-weight: 600;
+}
+
+.jobdescription:hover{
+    box-shadow: 10px 10px 10px rgba(128, 128, 128 ,0.3);
+}
+
+.jobdescription h1 {
+    color: rgb(60, 45, 45);
+}
+
+.jobdescription ul li {
+    list-style: inside url(logo/arrow.png);
+    line-height: 2;
+    color: rgb(0, 0, 0);
+    font-size: 18px;
+}
+.view-profile-btn {
+    display: block;
+    background-color: #3e3964;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.5s;
+}
+
+.view-profile-btn:hover {
+    background-color: #0056b3;
+}
+.jobdescription .reqDocs img{
+    margin-top: 30px;
+    box-shadow:  0 0 20px rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    height: 110px;
+    width: 200px;
+}
+
+.apply-link {
+    position: absolute;
+    right: 15px;
+}
+.apply-link a {
+    text-decoration: none;
+}
+
+.apply-link a button {
+    height: 40px;
+    width: 150px;
+    font-size: 20px;
+    
+}
